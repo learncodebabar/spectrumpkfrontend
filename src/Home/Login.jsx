@@ -65,6 +65,12 @@ const Login = () => {
                 password: form.password
             });
 
+            if (res.success && res.requiresOtp) {
+                // Admin: a code was emailed. Finish on the admin code screen.
+                navigate('/signin', { state: { otpEmail: res.email } });
+                return;
+            }
+
             if (res.success) {
                 console.log(`✅ Logged in as ${res.role}`);
 

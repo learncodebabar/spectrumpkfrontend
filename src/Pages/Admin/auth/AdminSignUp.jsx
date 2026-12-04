@@ -145,11 +145,6 @@ const AdminSignUp = () => {
                 setSuccessMessage('Verification code sent to your email!');
                 setOtp(['', '', '', '', '', '']);
                 setOtpError('');
-                
-                if (response.otp) {
-                    const otpDigits = response.otp.toString().split('');
-                    setOtp(otpDigits);
-                }
             }
         } catch (error) {
             console.error('❌ Signup error:', error);
