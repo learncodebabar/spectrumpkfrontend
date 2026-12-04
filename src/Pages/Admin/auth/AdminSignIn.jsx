@@ -1,6 +1,6 @@
 // src/Pages/Admin/private/AdminSignIn.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './AdminSignIn.css';
 import logo from "../../../assets/imgs/logosing/2.png"
 import adminApi from '../../../api/adminApi';
@@ -19,6 +19,7 @@ import {
 
 const AdminSignIn = () => {
     const navigate = useNavigate();
+    const location = useLocation();
     const otpInputs = useRef([]);
     
     // ===== STEP 1: FORM STATE =====
@@ -42,6 +43,20 @@ const AdminSignIn = () => {
     const [resendDisabled, setResendDisabled] = useState(true);
     const [userEmail, setUserEmail] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
+
+    // ============================================
+    // ARRIVED FROM THE MAIN LOGIN PAGE: code already emailed
+    // ============================================
+    useEffect(() => {
+        const otpEmail = location.state?.otpEmail;
+        if (otpEmail) {
+            setUserEmail(otpEmail);
+            setShowOTP(true);
+            setTimer(120);
+            setResendDisabled(true);
+            setSuccessMessage('Verification code sent to your email!');
+        }
+    }, [location.state]);
 
     // ============================================
     // TIMER EFFECT
@@ -226,6 +241,7 @@ const AdminSignIn = () => {
                 setSuccessMessage('✅ Login successful! Redirecting to dashboard...');
                 if (response.token) {
                     localStorage.setItem('adminToken', response.token);
+                    localStorage.setItem('adminRole', 'admin');
                     localStorage.setItem('adminData', JSON.stringify(response.admin));
                 }
                 setTimeout(() => {
